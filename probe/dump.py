@@ -26,20 +26,27 @@ with zipfile.ZipFile(jar) as z:
             names.append(n[:-6])
 (out / 'classlist.txt').write_text('\n'.join(sorted(n for n in names if not re.search(r'\$\d', n))) + '\n')
 
-by_simple = {}
-for n in names:
-    by_simple.setdefault(n.rsplit('/', 1)[-1], []).append(n)
-
-wanted = (root / 'probe' / 'classes.txt').read_text().split()
-missing = []
-for w in wanted:
-    hits = by_simple.get(w) or ([w.replace('.', '/')] if w.replace('.', '/') in names else [])
-    if not hits:
-        missing.append(w)
-        continue
-    cp = os.pathsep.join(map(str, jars))
-    res = subprocess.run(['javap', '-protected', '-constants', '-classpath', cp] + [h.replace('/', '.') for h in hits],
-                         capture_output=True, text=True)
-    (out / 'api' / (w.replace('$', '_') + '.txt')).write_text(res.stdout + res.stderr)
-(out / 'missing.txt').write_text('\n'.join(missing) + '\n')
-(out / 'jars.txt').write_text('\n'.join(map(str, jars)) + '\n')
+# Full signature dump of the game and NeoForge classes, gzipped.
+import gzip
+neo = []
+for base in [pathlib.Path.home() / '.gradle', root / 'build']:
+    for p in base.rglob('*.jar'):
+        try:
+            with zipfile.ZipFile(p) as z:
+                if any(n.startswith(('net/neoforged/neoforge/', 'net/neoforged/api/', 'net/neoforged/bus/', 'net/neoforged/fml/')) and n.endswith('.class') for n in z.namelist()):
+                    neo.append(p)
+        except zipfile.BadZipFile:
+            pass
+cp = os.pathsep.join(map(str, jars + neo))
+todo = sorted(set(n for n in names if not re.search(r'\$\d', n)))
+for p in neo:
+    with zipfile.ZipFile(p) as z:
+        todo += [n[:-6] for n in z.namelist() if n.startswith('net/neoforged/') and n.endswith('.class') and not re.search(r'\$\d', n)]
+todo = sorted(set(todo))
+with gzip.open(out / 'signatures.txt.gz', 'wt') as fh:
+    for i in range(0, len(todo), 400):
+        res = subprocess.run(['javap', '-protected', '-constants', '-classpath', cp] + [t.replace('/', '.') for t in todo[i:i + 400]],
+                             capture_output=True, text=True)
+        fh.write(res.stdout)
+(out / 'jars.txt').write_text('\n'.join(map(str, jars + neo)) + '\n')
+print(len(todo), 'classes')

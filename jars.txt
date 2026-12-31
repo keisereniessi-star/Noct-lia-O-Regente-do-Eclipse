@@ -1,0 +1,11 @@
+/home/runner/work/Noct-lia-O-Regente-do-Eclipse/Noct-lia-O-Regente-do-Eclipse/build/moddev/artifacts/minecraft-patched-26.4.1.7-beta.jar
+/home/runner/.gradle/caches/neoformruntime/intermediate_results/copyUnpatchedClasses_df1c2d3489f59b117771ff1da71a3441c0c647b9_output.jar
+/home/runner/.gradle/caches/neoformruntime/intermediate_results/applyDevTransforms_5fc5c67fb361347cc70aa56e678d663cc3155f00_output.jar
+/home/runner/.gradle/caches/neoformruntime/intermediate_results/binaryPatch_bb34c601651c7a6800c04ab98de31f34d6f3368a_output.jar
+/home/runner/.gradle/caches/neoformruntime/intermediate_results/preProcessJar_0a38d1cc01cb3c2b78edf347109d6b5baa4783ae_output.jar
+/home/runner/.gradle/caches/neoformruntime/artifacts/minecraft_26.4.1_client.jar
+/home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged/bus/8.0.5/5b2d33285ab5d1554e9798ad98c40d6ea3868bd5/bus-8.0.5.jar
+/home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged/neoforge/26.4.1.7-beta/25721b6640484b7b99a0c57d049e8e39741d30d6/neoforge-26.4.1.7-beta-universal.jar
+/home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged/mergetool/2.0.7/793b18456e92c4a7f66d9b5d8bf7a9c1c7a20b20/mergetool-2.0.7-api.jar
+/home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged.fancymodloader/loader/13.0.5/ea0313ce73218e7f6e5027b3b93e04152aeb0daf/loader-13.0.5.jar
+/home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged.fancymodloader/earlydisplay/13.0.5/2653a729f2e6ffb52978a9ba0269f049ec73a2ff/earlydisplay-13.0.5.jar

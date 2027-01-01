@@ -35,7 +35,7 @@ public final class Animations {
             return;
         }
         Smooth smooth = STATE.computeIfAbsent(entity, e -> new Smooth());
-        float step = Mth.clamp(Minecraft.getInstance().getDeltaTracker().getRealtimeDeltaTicks() * 0.3F, 0.0F, 1.0F);
+        float step = Math.clamp(Minecraft.getInstance().getDeltaTracker().getRealtimeDeltaTicks() * 0.3F, 0.0F, 1.0F);
         boolean airborne = !entity.onGround() && !entity.isInWater() && !entity.isPassenger() && !entity.isFallFlying()
                 && !entity.onClimbable() && !(entity instanceof Player player && player.getAbilities().flying);
         smooth.air = Mth.lerp(step, smooth.air, airborne ? 1.0F : 0.0F);

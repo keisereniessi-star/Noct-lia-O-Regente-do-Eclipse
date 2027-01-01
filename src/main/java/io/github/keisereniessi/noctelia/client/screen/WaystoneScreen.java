@@ -88,7 +88,7 @@ public class WaystoneScreen extends NocScreen {
 
     @Override
     public boolean mouseScrolled(double x, double y, double scrollX, double scrollY) {
-        scroll = Mth.clamp(scroll - (int) Math.signum(scrollY), 0, Math.max(0, others.size() - visible()));
+        scroll = Math.clamp(scroll - (int) Math.signum(scrollY), 0, Math.max(0, others.size() - visible()));
         return true;
     }
 }

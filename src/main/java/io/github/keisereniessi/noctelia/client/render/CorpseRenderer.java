@@ -66,9 +66,9 @@ public class CorpseRenderer extends EntityRenderer<CorpseEntity, CorpseState> {
         PlayerModel model = state.body.skin.model() == PlayerModelType.SLIM ? slim : wide;
         poseStack.pushPose();
         poseStack.translate(0.0F, 0.14F, 0.0F);
-        poseStack.mulPose(Axis.YP.rotationDegrees(180.0F - state.yaw));
+        poseStack.rotateDegrees(Axis.YP, 180.0F - state.yaw);
         // tip the standing model over so it rests on its back
-        poseStack.mulPose(Axis.XP.rotationDegrees(90.0F));
+        poseStack.rotateDegrees(Axis.XP, 90.0F);
         poseStack.translate(0.0F, -0.9F, 0.0F);
         poseStack.scale(-0.9375F, -0.9375F, 0.9375F);
         poseStack.translate(0.0F, -1.501F, 0.0F);

@@ -31,7 +31,7 @@ public abstract class LivingEntityRendererMixin {
         if (speed > 0.02F) {
             float step = Mth.sin(state.walkAnimationPos * 0.6662F);
             poseStack.translate(0.0F, Math.abs(step) * (state.isBaby ? 0.11F : 0.06F) * speed, 0.0F);
-            poseStack.mulPose(Axis.ZP.rotationDegrees(step * 3.5F * speed));
+            poseStack.rotateDegrees(Axis.ZP, step * 3.5F * speed);
         }
         float breathe = Mth.sin(state.ageInTicks * 0.09F) * 0.014F;
         poseStack.scale(1.0F - breathe * 0.4F, 1.0F + breathe, 1.0F - breathe * 0.4F);

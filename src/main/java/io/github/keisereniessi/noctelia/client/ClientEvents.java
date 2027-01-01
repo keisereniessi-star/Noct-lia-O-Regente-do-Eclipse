@@ -59,7 +59,7 @@ public final class ClientEvents {
     public static void fov(ViewportEvent.ComputeFov event) {
         float wanted = ClientState.zooming && !Cutscene.active() ? ClientState.zoomLevel : 1.0F;
         float frame = Minecraft.getInstance().getDeltaTracker().getRealtimeDeltaTicks();
-        ClientState.zoomNow = Mth.lerp(Mth.clamp(frame * 0.45F, 0.0F, 1.0F), ClientState.zoomNow, wanted);
+        ClientState.zoomNow = Mth.lerp(Math.clamp(frame * 0.45F, 0.0F, 1.0F), ClientState.zoomNow, wanted);
         if (ClientState.zoomNow > 1.001F) {
             event.setFOV(event.getFOV() / ClientState.zoomNow);
         }
@@ -78,7 +78,7 @@ public final class ClientEvents {
     @SubscribeEvent
     public static void scroll(InputEvent.MouseScrollingEvent event) {
         if (ClientState.zooming && Minecraft.getInstance().gui.screen() == null) {
-            ClientState.zoomLevel = Mth.clamp(ClientState.zoomLevel * (event.getScrollDeltaY() > 0 ? 1.2F : 1.0F / 1.2F), 1.5F, 16.0F);
+            ClientState.zoomLevel = Math.clamp(ClientState.zoomLevel * (event.getScrollDeltaY() > 0 ? 1.2F : 1.0F / 1.2F), 1.5F, 16.0F);
             event.setCanceled(true);
         }
     }

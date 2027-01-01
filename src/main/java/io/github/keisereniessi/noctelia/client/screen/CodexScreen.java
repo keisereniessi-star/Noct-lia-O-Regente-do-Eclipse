@@ -40,7 +40,7 @@ public class CodexScreen extends NocScreen {
 
     @Override
     protected void build() {
-        scroll = Mth.clamp(selected - visible() / 2, 0, Math.max(0, quests.size() - visible()));
+        scroll = Math.clamp(selected - visible() / 2, 0, Math.max(0, quests.size() - visible()));
     }
 
     @Override
@@ -98,7 +98,7 @@ public class CodexScreen extends NocScreen {
 
     @Override
     public boolean mouseScrolled(double x, double y, double scrollX, double scrollY) {
-        scroll = Mth.clamp(scroll - (int) Math.signum(scrollY), 0, Math.max(0, quests.size() - visible()));
+        scroll = Math.clamp(scroll - (int) Math.signum(scrollY), 0, Math.max(0, quests.size() - visible()));
         return true;
     }
 }

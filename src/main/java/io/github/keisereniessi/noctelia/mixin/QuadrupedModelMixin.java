@@ -24,8 +24,8 @@ public abstract class QuadrupedModelMixin {
         }
         // every animal starts its gestures at a different moment
         float time = state.ageInTicks + (float) (state.x * 13.0 + state.z * 7.0) % 200.0F;
-        float look = Mth.clamp(Mth.sin(time * 0.021F) * 2.0F - 0.6F, 0.0F, 1.0F);
-        float tilt = Mth.clamp(Mth.sin(time * 0.013F + 2.0F) * 3.0F - 2.0F, 0.0F, 1.0F);
+        float look = Math.clamp(Mth.sin(time * 0.021F) * 2.0F - 0.6F, 0.0F, 1.0F);
+        float tilt = Math.clamp(Mth.sin(time * 0.013F + 2.0F) * 3.0F - 2.0F, 0.0F, 1.0F);
         head.yRot += Mth.sin(time * 0.055F) * 0.45F * look * calm;
         head.zRot += 0.35F * tilt * calm;
     }

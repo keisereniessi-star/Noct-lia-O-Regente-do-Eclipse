@@ -60,7 +60,7 @@ public abstract class HumanoidModelMixin {
             }
         }
         if (air != null && air > 0.01F) {
-            float falling = fall == null ? 0.0F : Mth.clamp(-fall - 0.3F, 0.0F, 1.0F);
+            float falling = fall == null ? 0.0F : Math.clamp(-fall - 0.3F, 0.0F, 1.0F);
             float flail = Mth.sin(age * 1.1F) * 0.6F * falling;
             rightArm.zRot += air * (0.35F + falling * 1.4F) + flail * air;
             leftArm.zRot -= air * (0.35F + falling * 1.4F) + flail * air;

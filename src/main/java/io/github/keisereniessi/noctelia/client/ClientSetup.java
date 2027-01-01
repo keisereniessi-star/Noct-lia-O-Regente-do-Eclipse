@@ -29,6 +29,8 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterHudLayersEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.network.event.RegisterClientPayloadHandlersEvent;
+import net.neoforged.neoforge.client.registries.DependentDeferredRegister;
+import net.neoforged.neoforge.registries.DeferredHolder;
 
 /** Client registrations on the mod bus: renderers, models, keys, HUD and screens. */
 @EventBusSubscriber(modid = Noctelia.MODID, value = Dist.CLIENT)
@@ -72,23 +74,26 @@ public final class ClientSetup {
         }
     }
 
-    @SubscribeEvent
-    public static void renderers(EntityRenderersEvent.RegisterRenderers event) {
-        mob(event, ModEntities.LUMEN_STAG.get(), STAG);
-        mob(event, ModEntities.GLIMMERLING.get(), GLIMMERLING);
-        mob(event, ModEntities.MYCELID.get(), MYCELID);
-        mob(event, ModEntities.GEODE_GOLEM.get(), GOLEM);
-        mob(event, ModEntities.ABYSS_WEAVER.get(), WEAVER);
-        mob(event, ModEntities.MIST_STALKER.get(), STALKER);
-        mob(event, ModEntities.ECLIPSE_HERALD.get(), HERALD);
-        mob(event, ModEntities.VAELGAR.get(), VAELGAR);
-        event.registerEntityRenderer(ModEntities.ECLIPSE_BOLT.get(), context -> new ThrownItemRenderer<>(context, 1.2F, true));
-        event.registerEntityRenderer(ModEntities.CORPSE.get(), CorpseRenderer::new);
-        event.registerEntityRenderer(ModEntities.SINGULARITY.get(), NoopRenderer::new);
+    /** Renderers live in their own registry, keyed by entity type. */
+    static final DependentDeferredRegister.EntityRenderers RENDERERS =
+            DependentDeferredRegister.createEntityRenderers(Noctelia.MODID);
+
+    static {
+        mob(ModEntities.LUMEN_STAG, STAG);
+        mob(ModEntities.GLIMMERLING, GLIMMERLING);
+        mob(ModEntities.MYCELID, MYCELID);
+        mob(ModEntities.GEODE_GOLEM, GOLEM);
+        mob(ModEntities.ABYSS_WEAVER, WEAVER);
+        mob(ModEntities.MIST_STALKER, STALKER);
+        mob(ModEntities.ECLIPSE_HERALD, HERALD);
+        mob(ModEntities.VAELGAR, VAELGAR);
+        RENDERERS.registerRenderer(ModEntities.ECLIPSE_BOLT, context -> new ThrownItemRenderer<>(context, 1.2F, true));
+        RENDERERS.registerRenderer(ModEntities.CORPSE, CorpseRenderer::new);
+        RENDERERS.registerRenderer(ModEntities.SINGULARITY, NoopRenderer::new);
     }
 
-    private static <T extends Mob> void mob(EntityRenderersEvent.RegisterRenderers event, EntityType<T> type, MobLook look) {
-        event.registerEntityRenderer(type, context -> new MobRendererNoc<T>(context,
+    private static <T extends Mob> void mob(DeferredHolder<EntityType<?>, EntityType<T>> type, MobLook look) {
+        RENDERERS.registerRenderer(type, context -> new MobRendererNoc<T>(context,
                 new BoxModel(context.bakeLayer(look.location()), look.parts(), look.hover(), look.fastWings()),
                 look.name(), look.shadow(), look.size(), look.glow()));
     }

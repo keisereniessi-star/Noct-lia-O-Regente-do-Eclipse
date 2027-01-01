@@ -89,7 +89,7 @@ public class CompassScreen extends NocScreen {
     private void refresh() {
         String needle = query.toLowerCase(Locale.ROOT).strip();
         shown = all.stream().filter(r -> (filter == 0 || r.source == filter) && r.search.contains(needle)).toList();
-        scroll = Mth.clamp(scroll, 0, Math.max(0, shown.size() - visible()));
+        scroll = Math.clamp(scroll, 0, Math.max(0, shown.size() - visible()));
     }
 
     private void send(boolean teleport) {
@@ -149,7 +149,7 @@ public class CompassScreen extends NocScreen {
 
     @Override
     public boolean mouseScrolled(double x, double y, double scrollX, double scrollY) {
-        scroll = Mth.clamp(scroll - (int) Math.signum(scrollY) * 3, 0, Math.max(0, shown.size() - visible()));
+        scroll = Math.clamp(scroll - (int) Math.signum(scrollY) * 3, 0, Math.max(0, shown.size() - visible()));
         return true;
     }
 }

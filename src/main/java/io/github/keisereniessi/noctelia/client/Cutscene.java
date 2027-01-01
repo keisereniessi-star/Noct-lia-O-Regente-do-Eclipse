@@ -75,7 +75,7 @@ public final class Cutscene {
     }
 
     private static void place(Entity boss, boolean first) {
-        float t = Mth.clamp((float) age / current.ticks(), 0.0F, 1.0F);
+        float t = Math.clamp((float) age / current.ticks(), 0.0F, 1.0F);
         boolean intro = current.kind() == 0;
         float ease = t * t * (3.0F - 2.0F * t);
         double angle = Math.toRadians(boss.getYRot()) + (intro ? -1.1 + 2.2 * ease : 0.4 + 2.6 * ease);
@@ -110,7 +110,7 @@ public final class Cutscene {
         float time = age + partial;
         int width = graphics.guiWidth();
         int height = graphics.guiHeight();
-        float slide = Mth.clamp(Math.min(time, current.ticks() - time) / 12.0F, 0.0F, 1.0F);
+        float slide = Math.clamp(Math.min(time, current.ticks() - time) / 12.0F, 0.0F, 1.0F);
         int bar = (int) (height * 0.12F * slide);
         graphics.fill(0, 0, width, bar, 0xFF000000);
         graphics.fill(0, height - bar, width, height, 0xFF000000);
@@ -118,7 +118,7 @@ public final class Cutscene {
         Font font = Minecraft.getInstance().font;
         boolean intro = current.kind() == 0;
         float from = intro ? current.ticks() * 0.55F : 30.0F;
-        float fade = Mth.clamp((time - from) / 20.0F, 0.0F, 1.0F) * Mth.clamp((current.ticks() - time) / 20.0F, 0.0F, 1.0F);
+        float fade = Math.clamp((time - from) / 20.0F, 0.0F, 1.0F) * Math.clamp((current.ticks() - time) / 20.0F, 0.0F, 1.0F);
         if (fade > 0.05F) {
             int alpha = (int) (fade * 255.0F) << 24;
             Component title = Component.translatable(intro ? "noctelia.cutscene.title" : "noctelia.cutscene.victory");

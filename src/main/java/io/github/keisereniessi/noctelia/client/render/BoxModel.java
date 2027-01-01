@@ -35,7 +35,7 @@ public class BoxModel extends EntityModel<MobState> {
         float breathe = Mth.sin(age * 0.067F) * 0.05F;
         float swing = Mth.sin(Mth.sqrt(state.attack) * Mth.PI);
         // 0 while the boss is still kneeling, 1 once he has fully risen
-        float rise = state.intro > 0 ? Mth.clamp((1.0F - state.intro / 185.0F - 0.35F) / 0.4F, 0.0F, 1.0F) : 1.0F;
+        float rise = state.intro > 0 ? Math.clamp((1.0F - state.intro / 185.0F - 0.35F) / 0.4F, 0.0F, 1.0F) : 1.0F;
         float bob = hover ? Mth.sin(age * 0.09F) * 1.2F : 0.0F;
 
         for (Part part : parts) {

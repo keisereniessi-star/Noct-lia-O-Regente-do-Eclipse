@@ -41,7 +41,7 @@ public class HousesScreen extends NocScreen {
 
     @Override
     protected void build() {
-        scroll = Mth.clamp(scroll, 0, Math.max(0, houses.size() - visible()));
+        scroll = Math.clamp(scroll, 0, Math.max(0, houses.size() - visible()));
         int dx = left + listWidth() + 10;
         addRenderableWidget(Button.builder(Component.translatable("noctelia.screen.houses.choose"), b -> choose())
                 .bounds(dx, top + panelHeight - 27, panelWidth - listWidth() - 20, 20).build());
@@ -105,7 +105,7 @@ public class HousesScreen extends NocScreen {
 
     @Override
     public boolean mouseScrolled(double x, double y, double scrollX, double scrollY) {
-        scroll = Mth.clamp(scroll - (int) Math.signum(scrollY), 0, Math.max(0, houses.size() - visible()));
+        scroll = Math.clamp(scroll - (int) Math.signum(scrollY), 0, Math.max(0, houses.size() - visible()));
         return true;
     }
 }

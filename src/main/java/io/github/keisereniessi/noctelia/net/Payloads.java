@@ -18,7 +18,7 @@ import net.minecraft.world.item.ItemStack;
 public final class Payloads {
     private Payloads() {}
 
-    private static <T extends CustomPacketPayload> CustomPacketPayload.Type<T> type(String name) {
+    private static <T extends CustomPacketPayload> CustomPacketPayload.Type<T> named(String name) {
         return new CustomPacketPayload.Type<>(Noctelia.id(name));
     }
 
@@ -33,7 +33,7 @@ public final class Payloads {
     }
 
     public record OpenCodex(List<Quest> quests) implements CustomPacketPayload {
-        public static final Type<OpenCodex> TYPE = type("open_codex");
+        public static final Type<OpenCodex> TYPE = named("open_codex");
         public static final StreamCodec<RegistryFriendlyByteBuf, OpenCodex> CODEC = StreamCodec.composite(
                 Quest.CODEC.apply(ByteBufCodecs.list()), OpenCodex::quests, OpenCodex::new);
 
@@ -52,7 +52,7 @@ public final class Payloads {
     }
 
     public record OpenCompass(boolean biomes, List<Target> targets) implements CustomPacketPayload {
-        public static final Type<OpenCompass> TYPE = type("open_compass");
+        public static final Type<OpenCompass> TYPE = named("open_compass");
         public static final StreamCodec<RegistryFriendlyByteBuf, OpenCompass> CODEC = StreamCodec.composite(
                 ByteBufCodecs.BOOL, OpenCompass::biomes,
                 Target.CODEC.apply(ByteBufCodecs.list()), OpenCompass::targets,
@@ -65,7 +65,7 @@ public final class Payloads {
     }
 
     public record CompassSearch(boolean biomes, Identifier id, boolean teleport) implements CustomPacketPayload {
-        public static final Type<CompassSearch> TYPE = type("compass_search");
+        public static final Type<CompassSearch> TYPE = named("compass_search");
         public static final StreamCodec<RegistryFriendlyByteBuf, CompassSearch> CODEC = StreamCodec.composite(
                 ByteBufCodecs.BOOL, CompassSearch::biomes,
                 Identifier.STREAM_CODEC, CompassSearch::id,
@@ -89,7 +89,7 @@ public final class Payloads {
     }
 
     public record OpenHouses(List<House> houses, String selected) implements CustomPacketPayload {
-        public static final Type<OpenHouses> TYPE = type("open_houses");
+        public static final Type<OpenHouses> TYPE = named("open_houses");
         public static final StreamCodec<RegistryFriendlyByteBuf, OpenHouses> CODEC = StreamCodec.composite(
                 House.CODEC.apply(ByteBufCodecs.list()), OpenHouses::houses,
                 ByteBufCodecs.STRING_UTF8, OpenHouses::selected,
@@ -102,7 +102,7 @@ public final class Payloads {
     }
 
     public record SelectHouse(String id) implements CustomPacketPayload {
-        public static final Type<SelectHouse> TYPE = type("select_house");
+        public static final Type<SelectHouse> TYPE = named("select_house");
         public static final StreamCodec<RegistryFriendlyByteBuf, SelectHouse> CODEC = StreamCodec.composite(
                 ByteBufCodecs.STRING_UTF8, SelectHouse::id, SelectHouse::new);
 
@@ -123,7 +123,7 @@ public final class Payloads {
     }
 
     public record OpenWaystones(Stone here, List<Stone> others) implements CustomPacketPayload {
-        public static final Type<OpenWaystones> TYPE = type("open_waystones");
+        public static final Type<OpenWaystones> TYPE = named("open_waystones");
         public static final StreamCodec<RegistryFriendlyByteBuf, OpenWaystones> CODEC = StreamCodec.composite(
                 Stone.CODEC, OpenWaystones::here,
                 Stone.CODEC.apply(ByteBufCodecs.list()), OpenWaystones::others,
@@ -137,7 +137,7 @@ public final class Payloads {
 
     /** rename == "" means "teleport to target", otherwise rename the waystone at {@code here}. */
     public record WaystoneAction(BlockPos here, UUID target, String rename) implements CustomPacketPayload {
-        public static final Type<WaystoneAction> TYPE = type("waystone_action");
+        public static final Type<WaystoneAction> TYPE = named("waystone_action");
         public static final StreamCodec<RegistryFriendlyByteBuf, WaystoneAction> CODEC = StreamCodec.composite(
                 BlockPos.STREAM_CODEC, WaystoneAction::here,
                 UUIDUtil.STREAM_CODEC, WaystoneAction::target,
@@ -152,7 +152,7 @@ public final class Payloads {
 
     // -------------------------------------------------------------- vein miner
     public record VeinMiner(boolean enabled) implements CustomPacketPayload {
-        public static final Type<VeinMiner> TYPE = type("vein_miner");
+        public static final Type<VeinMiner> TYPE = named("vein_miner");
         public static final StreamCodec<RegistryFriendlyByteBuf, VeinMiner> CODEC = StreamCodec.composite(
                 ByteBufCodecs.BOOL, VeinMiner::enabled, VeinMiner::new);
 

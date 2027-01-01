@@ -6,7 +6,7 @@ import io.github.keisereniessi.noctelia.block.SorterBlock;
 import io.github.keisereniessi.noctelia.block.WaystoneBlock;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.BlockSoundSets;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.DropExperienceBlock;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredRegister;

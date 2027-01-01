@@ -1,0 +1,234 @@
+{
+ "mob.lumen_stag.ambient": {
+  "subtitle": "noctelia.subtitle.lumen_stag.ambient",
+  "sounds": [
+   "noctelia:mob/lumen_stag_ambient1",
+   "noctelia:mob/lumen_stag_ambient2"
+  ]
+ },
+ "mob.lumen_stag.hurt": {
+  "subtitle": "noctelia.subtitle.lumen_stag.hurt",
+  "sounds": [
+   "noctelia:mob/lumen_stag_hurt1",
+   "noctelia:mob/lumen_stag_hurt2"
+  ]
+ },
+ "mob.lumen_stag.death": {
+  "subtitle": "noctelia.subtitle.lumen_stag.death",
+  "sounds": [
+   "noctelia:mob/lumen_stag_death1"
+  ]
+ },
+ "mob.glimmerling.ambient": {
+  "subtitle": "noctelia.subtitle.glimmerling.ambient",
+  "sounds": [
+   "noctelia:mob/glimmerling_ambient1",
+   "noctelia:mob/glimmerling_ambient2"
+  ]
+ },
+ "mob.glimmerling.hurt": {
+  "subtitle": "noctelia.subtitle.glimmerling.hurt",
+  "sounds": [
+   "noctelia:mob/glimmerling_hurt1",
+   "noctelia:mob/glimmerling_hurt2"
+  ]
+ },
+ "mob.glimmerling.death": {
+  "subtitle": "noctelia.subtitle.glimmerling.death",
+  "sounds": [
+   "noctelia:mob/glimmerling_death1"
+  ]
+ },
+ "mob.mycelid.ambient": {
+  "subtitle": "noctelia.subtitle.mycelid.ambient",
+  "sounds": [
+   "noctelia:mob/mycelid_ambient1",
+   "noctelia:mob/mycelid_ambient2"
+  ]
+ },
+ "mob.mycelid.hurt": {
+  "subtitle": "noctelia.subtitle.mycelid.hurt",
+  "sounds": [
+   "noctelia:mob/mycelid_hurt1",
+   "noctelia:mob/mycelid_hurt2"
+  ]
+ },
+ "mob.mycelid.death": {
+  "subtitle": "noctelia.subtitle.mycelid.death",
+  "sounds": [
+   "noctelia:mob/mycelid_death1"
+  ]
+ },
+ "mob.geode_golem.ambient": {
+  "subtitle": "noctelia.subtitle.geode_golem.ambient",
+  "sounds": [
+   "noctelia:mob/geode_golem_ambient1",
+   "noctelia:mob/geode_golem_ambient2"
+  ]
+ },
+ "mob.geode_golem.hurt": {
+  "subtitle": "noctelia.subtitle.geode_golem.hurt",
+  "sounds": [
+   "noctelia:mob/geode_golem_hurt1",
+   "noctelia:mob/geode_golem_hurt2"
+  ]
+ },
+ "mob.geode_golem.death": {
+  "subtitle": "noctelia.subtitle.geode_golem.death",
+  "sounds": [
+   "noctelia:mob/geode_golem_death1"
+  ]
+ },
+ "mob.abyss_weaver.ambient": {
+  "subtitle": "noctelia.subtitle.abyss_weaver.ambient",
+  "sounds": [
+   "noctelia:mob/abyss_weaver_ambient1",
+   "noctelia:mob/abyss_weaver_ambient2"
+  ]
+ },
+ "mob.abyss_weaver.hurt": {
+  "subtitle": "noctelia.subtitle.abyss_weaver.hurt",
+  "sounds": [
+   "noctelia:mob/abyss_weaver_hurt1",
+   "noctelia:mob/abyss_weaver_hurt2"
+  ]
+ },
+ "mob.abyss_weaver.death": {
+  "subtitle": "noctelia.subtitle.abyss_weaver.death",
+  "sounds": [
+   "noctelia:mob/abyss_weaver_death1"
+  ]
+ },
+ "mob.mist_stalker.ambient": {
+  "subtitle": "noctelia.subtitle.mist_stalker.ambient",
+  "sounds": [
+   "noctelia:mob/mist_stalker_ambient1",
+   "noctelia:mob/mist_stalker_ambient2"
+  ]
+ },
+ "mob.mist_stalker.hurt": {
+  "subtitle": "noctelia.subtitle.mist_stalker.hurt",
+  "sounds": [
+   "noctelia:mob/mist_stalker_hurt1",
+   "noctelia:mob/mist_stalker_hurt2"
+  ]
+ },
+ "mob.mist_stalker.death": {
+  "subtitle": "noctelia.subtitle.mist_stalker.death",
+  "sounds": [
+   "noctelia:mob/mist_stalker_death1"
+  ]
+ },
+ "mob.eclipse_herald.ambient": {
+  "subtitle": "noctelia.subtitle.eclipse_herald.ambient",
+  "sounds": [
+   "noctelia:mob/eclipse_herald_ambient1",
+   "noctelia:mob/eclipse_herald_ambient2"
+  ]
+ },
+ "mob.eclipse_herald.hurt": {
+  "subtitle": "noctelia.subtitle.eclipse_herald.hurt",
+  "sounds": [
+   "noctelia:mob/eclipse_herald_hurt1",
+   "noctelia:mob/eclipse_herald_hurt2"
+  ]
+ },
+ "mob.eclipse_herald.death": {
+  "subtitle": "noctelia.subtitle.eclipse_herald.death",
+  "sounds": [
+   "noctelia:mob/eclipse_herald_death1"
+  ]
+ },
+ "mob.vaelgar.ambient": {
+  "subtitle": "noctelia.subtitle.vaelgar.ambient",
+  "sounds": [
+   "noctelia:mob/vaelgar_ambient1",
+   "noctelia:mob/vaelgar_ambient2"
+  ]
+ },
+ "mob.vaelgar.hurt": {
+  "subtitle": "noctelia.subtitle.vaelgar.hurt",
+  "sounds": [
+   "noctelia:mob/vaelgar_hurt1",
+   "noctelia:mob/vaelgar_hurt2"
+  ]
+ },
+ "mob.vaelgar.death": {
+  "subtitle": "noctelia.subtitle.vaelgar.death",
+  "sounds": [
+   "noctelia:mob/vaelgar_death1"
+  ]
+ },
+ "vaelgar.slam": {
+  "subtitle": "noctelia.subtitle.vaelgar.slam",
+  "sounds": [
+   "noctelia:fx/vaelgar_slam"
+  ]
+ },
+ "vaelgar.beam": {
+  "subtitle": "noctelia.subtitle.vaelgar.beam",
+  "sounds": [
+   "noctelia:fx/vaelgar_beam"
+  ]
+ },
+ "vaelgar.meteor": {
+  "subtitle": "noctelia.subtitle.vaelgar.meteor",
+  "sounds": [
+   "noctelia:fx/vaelgar_meteor"
+  ]
+ },
+ "portal.open": {
+  "subtitle": "noctelia.subtitle.portal.open",
+  "sounds": [
+   "noctelia:fx/portal_open"
+  ]
+ },
+ "portal.travel": {
+  "subtitle": "noctelia.subtitle.portal.travel",
+  "sounds": [
+   "noctelia:fx/portal_travel"
+  ]
+ },
+ "waystone.activate": {
+  "subtitle": "noctelia.subtitle.waystone.activate",
+  "sounds": [
+   "noctelia:fx/waystone_activate"
+  ]
+ },
+ "waystone.teleport": {
+  "subtitle": "noctelia.subtitle.waystone.teleport",
+  "sounds": [
+   "noctelia:fx/waystone_teleport"
+  ]
+ },
+ "scepter.cast": {
+  "subtitle": "noctelia.subtitle.scepter.cast",
+  "sounds": [
+   "noctelia:fx/scepter_cast"
+  ]
+ },
+ "house.build": {
+  "subtitle": "noctelia.subtitle.house.build",
+  "sounds": [
+   "noctelia:fx/house_build"
+  ]
+ },
+ "compass.ping": {
+  "subtitle": "noctelia.subtitle.compass.ping",
+  "sounds": [
+   "noctelia:fx/compass_ping"
+  ]
+ },
+ "corpse.recover": {
+  "subtitle": "noctelia.subtitle.corpse.recover",
+  "sounds": [
+   "noctelia:fx/corpse_recover"
+  ]
+ },
+ "altar.call": {
+  "subtitle": "noctelia.subtitle.altar.call",
+  "sounds": [
+   "noctelia:fx/altar_call"
+  ]
+ }
+}
